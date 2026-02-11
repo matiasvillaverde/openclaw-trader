@@ -1,6 +1,8 @@
 # OpenClaw Trader
 
-Production-ready OpenClaw trading workspace pack:
+This is a proof of concept for an AI-powered hedge fund. The goal of this project is to explore the use of AI to make trading decisions. This project is for educational purposes only and is not intended for real trading or investment.
+
+This OpenClaw trading workspace pack includes:
 
 - Trading-focused `AGENTS`/`SOUL`/`HEARTBEAT` profiles
 - Skills for Alpaca, Financial Datasets, ai-hedge-fund, risk controls
@@ -85,5 +87,10 @@ Optional:
 
 ## Disclaimer
 
-This repository is for research and educational automation workflows.
-Trading involves risk. You are responsible for all orders and losses.
+This project is for educational and research purposes only.
+
+- Not intended for real trading or investment
+- No investment advice or guarantees provided
+- Creator assumes no liability for financial losses
+- Consult a financial advisor for investment decisions
+- Past performance does not indicate future results
