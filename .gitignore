@@ -1,0 +1,30 @@
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*token*.md
+tokens*.md
+key-*.md
+slack-key.md
+openclaw.json
+openclaw.json.bak*
+
+# Runtime data
+runtime/
+logs/
+trading/journal/
+trading/orders/
+trading/research/
+trading/monitor/
+trading/traces/
+trading/learning/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store

@@ -1,0 +1,35 @@
+{
+  "env": {
+    "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}",
+    "FAL_KEY": "${FAL_KEY}",
+    "FINANCIAL_DATASETS_API_KEY": "${FINANCIAL_DATASETS_API_KEY}",
+    "APCA_API_KEY_ID": "${APCA_API_KEY_ID}",
+    "APCA_API_SECRET_KEY": "${APCA_API_SECRET_KEY}",
+    "APCA_API_BASE_URL": "${APCA_API_BASE_URL}"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "allowedUsers": [
+        "<telegram_user_id>"
+      ]
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-opus-4-5"
+      },
+      "heartbeat": {
+        "every": "15m",
+        "activeHours": {
+          "start": "06:00",
+          "end": "18:30",
+          "timezone": "America/New_York"
+        },
+        "target": "telegram",
+        "to": "<telegram_user_id>"
+      }
+    }
+  }
+}
