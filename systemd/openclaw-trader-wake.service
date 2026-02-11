@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenClaw Trader Alpaca Wake Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__HOME__
+EnvironmentFile=__HOME__/.openclaw-trader.env
+ExecStart=/usr/bin/python3 __HOME__/.openclaw/tools/alpaca/stream_wake.py --workspace __HOME__/.openclaw/workspace --symbols SPY,QQQ,IWM,NVDA,AAPL,TSLA,MSFT,AMD,META --threshold-pct 0.7
+Restart=always
+RestartSec=5
+StandardOutput=append:__HOME__/.openclaw/workspace/trading/monitor/alpaca_wake_service.log
+StandardError=append:__HOME__/.openclaw/workspace/trading/monitor/alpaca_wake_service.log
+
+[Install]
+WantedBy=multi-user.target
