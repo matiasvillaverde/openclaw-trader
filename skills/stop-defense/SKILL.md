@@ -31,6 +31,10 @@ Default operating policy:
 - At +1R or clear extension: protect 40-60% gain.
 - As trend matures: protect 60-75% gain.
 
+Doctrine: see `knowledge/wiki-highlights/STOP_MANAGEMENT.md` for the
+full ladder, ATR/volatility-based stop sizing, time stops, and gap-risk
+caveats. Never widen a stop to avoid taking a planned loss.
+
 
 ## Stream-trigger use:
 
