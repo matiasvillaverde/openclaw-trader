@@ -9,7 +9,7 @@ metadata: {"openclaw":{"emoji":"⏪","requires":{"bins":["python3"]}}}
 Run first on each new wakeup/session:
 
 ```bash
-python3 ${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/tools/risk/wakeup_review.py
+python3 ${OPENCLAW_HOME:-$HOME/.openclaw}/tools/risk/wakeup_review.py
 ```
 
 Reads continuity inputs:

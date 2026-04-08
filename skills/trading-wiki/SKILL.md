@@ -1,23 +1,22 @@
 ---
 name: trading-wiki
-description: Use compact trading highlights/personas as default context; full corpus only as fallback.
-metadata: {"openclaw":{"emoji":"📚","requires":{"bins":["python3"]}}}
+description: Load compact trading highlights as default context for any trade decision.
+metadata: {"openclaw":{"emoji":"📚"}}
 ---
 
-# Trading Wiki (Lite First)
+# Trading Wiki (Lite)
 
-Default context:
-- `{baseDir}/../../trading/wiki-highlights/INDEX.md`
-- `{baseDir}/../../trading/wiki-highlights/RISK.md`
-- `{baseDir}/../../trading/wiki-highlights/PROCESS.md`
-- `{baseDir}/../../trading/wiki-highlights/NEWS.md`
-- `{baseDir}/../../trading/wiki-highlights/PERSONAS.md`
+Always load these before scoring a trade. They are intentionally small and
+should be loaded in full — never excerpt.
 
-Fallback only:
-- `{baseDir}/../../trading/wiki-summaries/`
-- `{baseDir}/../../trading/wiki-source/`
+- `${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/trading/knowledge/wiki-highlights/INDEX.md`
+- `${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/trading/knowledge/wiki-highlights/RISK.md`
+- `${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/trading/knowledge/wiki-highlights/PROCESS.md`
+- `${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/trading/knowledge/wiki-highlights/STOP_MANAGEMENT.md`
+- `${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/trading/knowledge/wiki-highlights/NEWS.md`
+- `${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/trading/knowledge/wiki-highlights/PERSONAS.md`
 
-Required output:
-- `Wiki grounding`
+Required output when invoked:
+- `Wiki grounding` — which principles applied
 - `source files used`
 - `how this changed the trade decision`

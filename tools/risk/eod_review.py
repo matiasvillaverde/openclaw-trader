@@ -5,6 +5,7 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 WORK = Path(os.getenv('OPENCLAW_WORKSPACE', str(Path.home() / '.openclaw' / 'workspace')))
 JOURNAL_DIR = WORK / 'trading' / 'journal'
@@ -12,7 +13,7 @@ OUT_DIR = WORK / 'trading' / 'learning'
 STATE = OUT_DIR / 'eod-state.json'
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-TZ = timezone(timedelta(hours=-5))  # America/New_York baseline for winter; acceptable for review windows
+TZ = ZoneInfo('America/New_York')  # DST-aware
 now_utc = datetime.now(timezone.utc)
 now_et = now_utc.astimezone(TZ)
 today = now_et.date().isoformat()

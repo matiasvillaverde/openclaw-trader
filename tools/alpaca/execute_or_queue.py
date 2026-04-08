@@ -53,12 +53,29 @@ def main():
             data=json.dumps(order),
             timeout=12,
         )
-        if r.status_code >= 400:
-            queue(order, f'HTTP {r.status_code}: {r.text[:200]}')
-            return
-        print(json.dumps({'status':'submitted','response':r.json()}, indent=2))
     except Exception as e:
-        queue(order, str(e))
+        # Network-level failure: queue for retry, exit non-zero so callers notice.
+        queue(order, f'network: {e}')
+        raise SystemExit(2)
+
+    if 200 <= r.status_code < 300:
+        print(json.dumps({'status': 'submitted', 'response': r.json()}, indent=2))
+        return
+
+    # Auth/permission/validation errors must NOT be silently queued — they will
+    # never succeed on retry and the operator needs to see them now.
+    if r.status_code in (401, 403, 422):
+        print(json.dumps({
+            'status': 'rejected',
+            'http_status': r.status_code,
+            'body': r.text[:1000],
+            'order': order,
+        }, indent=2))
+        raise SystemExit(1)
+
+    # 429 / 5xx / other transient — queue with full body so the reason is visible.
+    queue(order, f'HTTP {r.status_code}: {r.text[:1000]}')
+    raise SystemExit(2)
 
 
 if __name__ == '__main__':

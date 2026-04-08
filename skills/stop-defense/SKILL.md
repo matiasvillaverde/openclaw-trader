@@ -1,7 +1,7 @@
 ---
 name: stop-defense
 description: One-command defensive stop management for breakeven and profit protection on Alpaca.
-metadata: {"openclaw":{"emoji":"🛡️","requires":{"env":["APCA_API_KEY_ID","APCA_API_SECRET_KEY"],"bins":["python3"]}}}
+metadata: {"openclaw":{"emoji":"🛡️","requires":{"env":["APCA_API_KEY_ID","APCA_API_SECRET_KEY","APCA_API_BASE_URL"],"bins":["python3"]}}}
 ---
 
 # Stop Defense

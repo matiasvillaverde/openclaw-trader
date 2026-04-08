@@ -2,6 +2,7 @@
 set -euo pipefail
 OPENCLAW_HOME="${OPENCLAW_HOME:-$HOME/.openclaw}"
 BASE="${OPENCLAW_WORKSPACE:-$OPENCLAW_HOME/workspace}"
+TOOLS_HOME="${OPENCLAW_TOOLS:-$OPENCLAW_HOME/tools}"
 cd "$HOME"
 LOG="$BASE/trading/monitor/monitor.log"
 PIDFILE="$BASE/trading/monitor/monitor.pid"
@@ -37,16 +38,16 @@ while true; do
   fi
 
   if [ "$now" -le "$final" ]; then
-    out=$(bash "$BASE/tools/ops/trace_snapshot.sh" || true)
+    out=$(bash "$TOOLS_HOME/ops/trace_snapshot.sh" || true)
     echo "[$(date -u +%FT%TZ)] snapshot: $out" >> "$LOG"
 
-    bash "$BASE/tools/ops/process_wake_queue.sh" || true
+    bash "$TOOLS_HOME/ops/process_wake_queue.sh" || true
 
-    python3 "$BASE/tools/risk/wakeup_review.py" >/dev/null 2>&1 || true
+    python3 "$TOOLS_HOME/risk/wakeup_review.py" >/dev/null 2>&1 || true
 
     if [ "$now" -ge "$close" ]; then
-      python3 "$BASE/tools/risk/self_improve.py" >/dev/null 2>&1 || true
-      python3 "$BASE/tools/risk/eod_review.py" >/dev/null 2>&1 || true
+      python3 "$TOOLS_HOME/risk/self_improve.py" >/dev/null 2>&1 || true
+      python3 "$TOOLS_HOME/risk/eod_review.py" >/dev/null 2>&1 || true
       echo "[$(date -u +%FT%TZ)] after-close review tick" >> "$LOG"
     fi
 

@@ -17,8 +17,7 @@
 3. catalyst validation (`market-research`)
 4. challenge/confirmation (`ai-hedge-fund`)
 5. friction check (`execution-cost`)
-6. portfolio limits (`portfolio-risk`)
-7. execute only when autotrade is ON (`alpaca-paper`)
-8. immediately protect risk using `stop-defense`
+6. execute only when autotrade is ON (`alpaca-paper`)
+7. immediately protect risk using `stop-defense`
 
 Missing stop or size => `NO TRADE`.

@@ -47,7 +47,7 @@ class WakeLogger:
         with (self.monitor / "alpaca_stream.log").open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=True) + "\n")
         if kind.startswith("wake"):
-            fn = self._day_dir() / f"{datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')}_{kind}.json"
+            fn = self._day_dir() / f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{kind}.json"
             fn.write_text(json.dumps(rec, indent=2), encoding="utf-8")
 
     def wake(self, reason: str, symbol: str, detail: dict):
@@ -63,8 +63,19 @@ class WakeLogger:
         self.log("wake_signal", wake)
 
 
+def _trade_stream_url() -> str:
+    base = os.getenv("APCA_API_BASE_URL", "https://paper-api.alpaca.markets").strip().rstrip("/")
+    if base.startswith("https://"):
+        host = base[len("https://"):]
+    elif base.startswith("http://"):
+        host = base[len("http://"):]
+    else:
+        host = base
+    return f"wss://{host}/stream"
+
+
 async def stream_trade_updates(key: str, secret: str, wl: WakeLogger):
-    url = "wss://paper-api.alpaca.markets/stream"
+    url = _trade_stream_url()
     backoff = 2
     while True:
         try:

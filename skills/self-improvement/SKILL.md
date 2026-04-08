@@ -9,7 +9,7 @@ metadata: {"openclaw":{"emoji":"📉","requires":{"bins":["python3"]}}}
 Run after trading sessions and at end of day:
 
 ```bash
-python3 ${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/tools/risk/self_improve.py
+python3 ${OPENCLAW_HOME:-$HOME/.openclaw}/tools/risk/self_improve.py
 ```
 
 Reads journal tags:

@@ -4,7 +4,7 @@ import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 
 WORK = Path(os.getenv('OPENCLAW_WORKSPACE', str(Path.home() / '.openclaw' / 'workspace')))
 JOURNAL_DIR = WORK / 'trading' / 'journal'
@@ -50,7 +50,7 @@ for f in files:
             errors[m.group(1).strip()] += 1
 
 summary = {
-    'generated_at': datetime.utcnow().isoformat() + 'Z',
+    'generated_at': datetime.now(timezone.utc).isoformat(),
     'journal_files': len(files),
     'results': dict(results),
     'top_errors': errors.most_common(10),

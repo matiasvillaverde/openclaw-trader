@@ -8,7 +8,7 @@ metadata: {"openclaw":{"emoji":"🌍","requires":{"bins":["python3"]}}}
 
 Run:
 ```bash
-python3 ${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/tools/research/premarket_cross_market.py --out ${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/trading/research/premarket-latest.md
+python3 ${OPENCLAW_HOME:-$HOME/.openclaw}/tools/research/premarket_cross_market.py --out ${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/trading/research/premarket-latest.md
 ```
 
 Use output to identify:

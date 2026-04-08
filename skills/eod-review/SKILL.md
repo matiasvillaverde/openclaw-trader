@@ -9,7 +9,7 @@ metadata: {"openclaw":{"emoji":"📘","requires":{"bins":["python3"]}}}
 Run once after market close:
 
 ```bash
-python3 ${OPENCLAW_HOME:-$HOME/.openclaw}/workspace/tools/risk/eod_review.py
+python3 ${OPENCLAW_HOME:-$HOME/.openclaw}/tools/risk/eod_review.py
 ```
 
 Outputs:

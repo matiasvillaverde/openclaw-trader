@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 W = Path(os.getenv('OPENCLAW_WORKSPACE', str(Path.home() / '.openclaw' / 'workspace')))
@@ -12,7 +12,7 @@ O = W / 'trading' / 'orders' / 'pending'
 OUT_MD = L / 'wakeup-brief.md'
 OUT_JSON = L / 'wakeup-brief.json'
 
-now = datetime.utcnow()
+now = datetime.now(timezone.utc)
 today = now.date()
 yday = today - timedelta(days=1)
 
@@ -23,7 +23,7 @@ def read(p):
         return ''
 
 summary = {
-    'generated_at_utc': now.isoformat() + 'Z',
+    'generated_at_utc': now.isoformat(),
     'today_journal_exists': (J / f'{today}.md').exists(),
     'yesterday_journal_exists': (J / f'{yday}.md').exists(),
     'pending_orders': sorted([x.name for x in O.glob('*.json')])[:20],

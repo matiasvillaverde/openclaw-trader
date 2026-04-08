@@ -25,6 +25,9 @@ trading/learning/
 __pycache__/
 *.pyc
 .pytest_cache/
+.venv/
+venv/
+.codex-research-venv/
 
 # OS
 .DS_Store
