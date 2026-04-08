@@ -29,5 +29,8 @@ __pycache__/
 venv/
 .codex-research-venv/
 
+# Bulk reference reading material (not runtime, not secrets — just heavy)
+data/
+
 # OS
 .DS_Store
