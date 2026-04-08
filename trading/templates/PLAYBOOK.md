@@ -1,5 +1,18 @@
 # Trading Playbook
 
+This file is the *instantiation* of the principles in
+`knowledge/wiki-highlights/`. Principles win when they conflict with
+this file. Update this file only after a weekly review, never mid-trade.
+
+Anchors:
+- Survival rules → `knowledge/wiki-highlights/RISK.md`
+- Sizing math → `knowledge/wiki-highlights/SIZING.md`
+- Stop ladder + ATR/time stops → `knowledge/wiki-highlights/STOP_MANAGEMENT.md`
+- Session loop & regime filter → `knowledge/wiki-highlights/PROCESS.md`
+- Catalyst & IV crush rules → `knowledge/wiki-highlights/NEWS.md`
+- Tilt & circuit breakers → `knowledge/wiki-highlights/PSYCHOLOGY.md`
+- Trade grading scorecard → `knowledge/wiki-highlights/JOURNAL.md`
+
 ## Primary goal
 
 - Increase equity while minimizing losses and deep drawdowns.
